@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>宽柔中学表扬会邀请函</title>
+    <style>
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%; 
+            overflow: hidden; background: #fff4d2; 
+            font-family: -apple-system, sans-serif;
+            /* 关键：禁止用户意外缩放或选择文字 */
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        #court { 
+            position: relative; width: 100%; height: 100%; 
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe499 100%); 
+        }
+
+        #school-logo-top {
+            position: absolute; top: 6%; left: 50%;
+            transform: translateX(-50%); width: 150px; z-index: 10;
+        }
+
+        .watermark {
+            position: absolute; top: 45%; left: 50%;
+            transform: translate(-50%, -50%); width: 65%;
+            opacity: 0.08; z-index: 0;
+        }
+
+        /* 篮架视觉 */
+        .hoop-system { position: absolute; top: 20%; left: 50%; transform: translateX(-50%); width: 160px; height: 120px; z-index: 1; }
+        .backboard { width: 100%; height: 100%; background: rgba(255,255,255,0.85); border: 3px solid #333; border-radius: 4px; position: relative; }
+        .inner-square { position: absolute; bottom: 15px; left: 50px; width: 56px; height: 40px; border: 2px solid #b22222; }
+        .hoop-back { position: absolute; bottom: 8px; left: 54px; width: 48px; height: 32px; border: 3px solid #ff4500; border-radius: 50%; z-index: 1; transform: rotateX(80deg); }
+        .hoop-front { position: absolute; bottom: 8px; left: 54px; width: 48px; height: 32px; border: 3px solid #ff4500; border-top: none; border-radius: 0 0 40px 40px; z-index: 5; transform: rotateX(80deg); }
+        .net { position: absolute; bottom: -15px; left: 57px; width: 42px; height: 40px; background: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(100,100,100,0.3) 4px, rgba(100,100,100,0.3) 6px), repeating-linear-gradient(-45deg, transparent, transparent 4px, rgba(100,100,100,0.3) 4px, rgba(100,100,100,0.3) 6px); clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%); z-index: 2; }
+
+        /* 篮球 */
+        #ball { 
+            position: absolute; bottom: 25%; left: 50%; width: 80px; height: 80px; 
+            background: radial-gradient(circle at 30% 30%, #ff8c00, #cc5500);
+            border-radius: 50%; transform: translateX(-50%);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2); z-index: 3;
+            transition: all 0.8s cubic-bezier(0.1, 0.5, 0.3, 1);
+        }
+
+        /* 发射按钮：针对手机触摸进行优化 */
+        #shoot-btn {
+            position: absolute; bottom: 10%; left: 50%;
+            transform: translateX(-50%);
+            padding: 16px 45px;
+            background: #b22222;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(178,34,34,0.4);
+            z-index: 20;
+            /* 关键：禁用手机默认点击高亮 */
+            -webkit-tap-highlight-color: transparent;
+            cursor: pointer;
+        }
+
+        #invitation { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.92); z-index: 100; justify-content: center; align-items: center; 
+        }
+        .paper { 
+            width: 85%; background: #fffcf0; padding: 0; border: 4px solid #d4af37; 
+            text-align: center; border-radius: 12px; overflow: hidden;
+            transform: translateY(30px); opacity: 0; transition: all 0.6s ease;
+        }
+        .paper.show { transform: translateY(0); opacity: 1; }
+        
+        .poster-header { background: #ffdb99; padding: 25px 15px; }
+        .poster-body { padding: 25px 15px; line-height: 1.8; color: #333; }
+    </style>
+</head>
+<body>
+
+<div id="court">
+    <img src="fy-logo.png" id="school-logo-top">
+    <img src="fy-logo.png" class="watermark">
+
+    <div class="hoop-system">
+        <div class="backboard"><div class="inner-square"></div></div>
+        <div class="hoop-back"></div>
+        <div class="net"></div>
+        <div class="hoop-front"></div>
+    </div>
+    
+    <div id="ball"></div>
+
+    <button id="shoot-btn">点此投篮 见证荣耀</button>
+</div>
+
+<div id="invitation">
+    <div class="paper" id="paper">
+        <div class="poster-header">
+            <h3 style="margin:0; color:#4a0000; font-size: 20px;">2025年校外竞赛</h3>
+            <h3 style="margin:5px 0; color:#4a0000; font-size: 20px;">表现优异表扬会</h3>
+        </div>
+        <div class="poster-body">
+            <p style="text-align: left; margin: 0;">尊敬的董事：</p>
+            <p style="text-align: left; text-indent: 2em; margin: 10px 0;">学子载誉，宽柔之光。诚挚邀请您出席表扬盛会，见证这份荣耀。</p>
+            <div style="background: #fef9eb; border: 1px solid #d4af37; padding: 15px; margin: 20px 0; border-radius: 8px;">
+                📅 <b>2026年 10月 10日</b><br>
+                ⏰ <b>上午 9:00 AM</b><br>
+                📍 <b>宽柔大礼堂</b>
+            </div>
+            <p style="font-size: 14px; color: #888;">宽柔中学 敬约</p>
+            <div onclick="location.reload()" style="color:#d4af37; font-size: 13px; padding-top: 10px;">[ 重新体验 ]</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ball = document.getElementById('ball');
+    const paper = document.getElementById('paper');
+    const invitation = document.getElementById('invitation');
+    const btn = document.getElementById('shoot-btn');
+
+    // 封装发射函数
+    function handleShoot(e) {
+        if(e) e.preventDefault(); // 阻止默认行为
+        
+        btn.style.visibility = 'hidden'; // 隐藏按钮
+
+        // 动画开始
+        ball.style.transform = "translate(-50%, -380px) scale(0.5)";
+        
+        setTimeout(() => {
+            ball.style.zIndex = "2";
+            ball.style.transition = "all 0.5s ease-in";
+            ball.style.transform = "translate(-50%, -320px) scale(0.45)";
+            ball.style.opacity = "0";
+
+            setTimeout(() => {
+                invitation.style.display = "flex";
+                setTimeout(() => { paper.classList.add('show'); }, 50);
+            }, 400);
+        }, 800);
+    }
+
+    // 绑定多种事件，确保手机端100%响应
+    btn.addEventListener('touchstart', handleShoot, false);
+    btn.addEventListener('click', handleShoot, false);
+
+</script>
+</body>
+</html>
